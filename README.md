@@ -12,36 +12,20 @@ My personal cross-platform terminal and shell configuration for **Fedora Linux**
 
 ---
 
-## Quick Setup on a New Machine
+## One-Command Setup (Fedora & macOS)
 
-### 1. Install Dependencies
+Clone the repository and run the automated bootstrap script:
 
-**On Fedora Linux:**
 ```bash
-sudo dnf install zsh stow git zsh-autosuggestions zsh-syntax-highlighting zoxide fzf eza bat ripgrep fd-find
-sh -c "\$(curl -fsSL https://githubusercontent.com)"
-curl -sS https://starship.rsinstall.sh | sh
+git clone https://github.com ~/dotfiles && ~/dotfiles/install.sh
 ```
 
-**On macOS (Homebrew):**
-```bash
-brew install stow zsh-autosuggestions zsh-syntax-highlighting starship zoxide fzf eza bat ripgrep fd
-sh -c "\$(curl -fsSL https://githubusercontent.com)"
-```
-
-### 2. Clone & Symlink with Stow
-```bash
-git clone https://github.com ~/dotfiles
-
-# Back up any default config files if they exist
-mv ~/.zshrc ~/.zshrc.backup 2>/dev/null || true
-mv ~/.config/starship.toml ~/.config/starship.toml.backup 2>/dev/null || true
-mv ~/.config/ghostty/config ~/.config/ghostty/config.backup 2>/dev/null || true
-
-# Symlink everything into ~/
-cd ~/dotfiles && stow .
-source ~/.zshrc
-```
+The script automatically:
+1. Installs all dependencies (`zsh`, `stow`, `starship`, `zoxide`, `fzf`, `eza`, `bat`, `ripgrep`, `fd`, and Zsh plugins) via `dnf` or `brew`.
+2. Installs **Oh My Zsh** unattended.
+3. Backs up any existing `.zshrc`, `starship.toml`, or Ghostty `config` files.
+4. Symlinks everything cleanly into `~/` using `stow .`.
+5. Sets **Zsh** as your default shell.
 
 ## Managing Updates
 Because Stow symlinks `~/.zshrc` and `~/.config/*` directly to `~/dotfiles`, any edits you make automatically appear in this repository:
